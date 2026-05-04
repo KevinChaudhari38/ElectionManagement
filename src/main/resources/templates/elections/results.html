@@ -1,0 +1,23 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymelf.org">
+	<head>
+		<title>Election Results</title>
+	</head>
+	<body>
+		<h2>Election Results</h2>
+		<table>
+			<tr>
+				<th>Candidate Name</th>
+				<th>Party</th>
+				<th>votes</th>
+			</tr>
+			<tr th:each="entry : ${results}">
+				<td th:text="${entry.key.name}"></td>
+				<td th:text="${entry.key.party}"></td>
+				<td th:text="${entry.value}"></td>
+			</tr>
+		</table>
+		<br>
+		<a href="/elections/list">Back to Elections></a>
+	</body>
+</html>				

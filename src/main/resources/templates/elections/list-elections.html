@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Election List</title>
+</head>
+<body>
+    <h2>Election List</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Due Date</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="election : ${elections}">
+            <td th:text="${election.id}"></td>
+            <td th:text="${election.electionName}"></td>
+            <td th:text="${election.dueDate}"></td>
+            <td>
+                <a th:href="@{/elections/{id}/candidates(id=${election.id})}">View Candidates</a>
+                
+            </td>
+			<td>
+				<a th:href="@{/elections/{id}/votersForVoting(id=${election.id})}">View Voters</a>
+			</td>
+			<td>
+				<form th:action="@{/elections/results}" method="get">
+					   <input type="hidden" name="electionId" th:value="${election.id}" />
+					   <button type="submit">View Result</button>
+	            </form>
+			</td>
+			<td>
+	            <form th:action="@{/elections/delete}" method="post">
+					    <input type="hidden" name="electionId" th:value="${election.id}" />
+						<button type="submit">Delete</button>
+				</form>
+			</td>
+			
+        </tr>
+    </table>`
+    <br>
+    <a href="/elections/showFormForAdd">Add New Election</a><br>
+	
+	<a href="/elections/showFormForAddVoter">Add New Voter</a>
+</body>
+</html>

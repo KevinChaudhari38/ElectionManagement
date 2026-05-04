@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Candidate List</title>
+</head>
+<body>
+    <h2>Candidate List</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Party</th>
+            <th>Contact</th>
+        </tr>
+        <tr th:each="candidate : ${candidates}">
+            <td th:text="${candidate.id}"></td>
+            <td th:text="${candidate.name}"></td>
+            <td th:text="${candidate.party}"></td>
+            <td th:text="${candidate.contact}"></td>
+			<td>
+				<form th:action="@{/elections/{electionId}/deleteCandidate(electionId=${electionId})}" method="post">
+						<input type="hidden" name="candidateId" th:value="${candidate.id}" />
+						<button type="submit">Delete</button>
+				</form>
+			</td>
+			<td>
+				<form th:action="@{/elections/{electionId}/showFormForUpdateCandidate(electionId=${electionId})}" method="get" style="display:inline;">
+				    <input type="hidden" name="candidateId" th:value="${candidate.id}" />
+				    <button type="submit">Update</button>
+				</form>
+
+			</td>
+			
+        </tr>
+    </table>
+    <br>
+    <a th:href="@{/elections/{id}/showFormForAddCandidate(id=${electionId})}">Add Candidate</a>
+    <br>
+    <a href="/elections/list">Back to Elections</a>
+</body>
+</html>

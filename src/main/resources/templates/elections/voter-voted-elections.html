@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Your Voted Elections</title>
+</head>
+<body>
+    <h2>Elections You Have Voted In</h2>
+    
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Election ID</th>
+                <th>Election Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="election : ${votedElections}">
+                <td th:text="${election.id}"></td>
+                <td th:text="${election.electionName}"></td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <br>
+    <a href="/elections/voter/list">Back to Voter Home</a>
+</body>
+</html>

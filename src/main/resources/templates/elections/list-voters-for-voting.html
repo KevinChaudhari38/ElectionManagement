@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Voter List</title>
+</head>
+<body>
+    <h2>Voter List</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Age</th>
+        </tr>
+        <tr th:each="voter : ${voters}">
+            <td th:text="${voter.id}"></td>
+            <td th:text="${voter.name}"></td>
+            <td th:text="${voter.contact}"></td>
+            <td th:text="${voter.age}"></td>
+			<td>
+				<form th:action="@{/elections/viewVotedElections}" method="post">
+					<input type="hidden" name="voterId" th:value="${voter.id}"/>
+					<button type="submit">View Previous Votes</button>
+				</form>
+			</td>
+			<td>
+				<form th:action="@{/elections/deleteVoter}" method="post">
+						<input type="hidden" name="voterId" th:value="${voter.id}" />
+						<button type="submit">Delete</button>
+				</form>
+			</td>
+			<td>
+				<form th:action="@{/elections/showFormForUpdateVoter}" method="get">
+					<input type="hidden" name="voterId" th:value="${voter.id}"/>
+					<button type="submit">Update</button>
+				</form>
+			</td>
+            <td>
+                <form th:action="@{/elections/{electionId}/candidatesForElection(electionId=${electionId},voterId=${voter.id})}" method="get">
+                    <input type="hidden" name="voterId" th:value="${voter.id}" />
+                    <label>Choose Candidate:</label>
+                    <button type="submit">Vote</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+    <br>
+    <a href="/elections/showFormForAddVoter">Add New Voter</a><br>
+    <a href="/elections/list">Back to Elections</a>
+</body>
+</html>

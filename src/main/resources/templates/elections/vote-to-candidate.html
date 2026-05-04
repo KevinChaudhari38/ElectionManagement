@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Candidate List</title>
+</head>
+<body>
+    <h2>Candidate List</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Party</th>
+            <th>Contact</th>
+            <th>Vote</th>
+        </tr>
+        <tr th:each="candidate : ${candidates}">
+            <td th:text="${candidate.id}"></td>
+            <td th:text="${candidate.name}"></td>
+            <td th:text="${candidate.party}"></td>
+            <td th:text="${candidate.contact}"></td>
+            <td>
+                <form th:action="@{/elections/{electionId}/{voterId}/vote(electionId=${electionId}, voterId=${voterId})}" method="post">
+                    <input type="hidden" name="candidateId" th:value="${candidate.id}">
+                    <button type="submit">Vote</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

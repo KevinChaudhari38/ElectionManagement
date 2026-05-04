@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Candidate</title>
+</head>
+<body>
+	<h2>Add New Voter</h2>
+	<form th:action="@{'/elections/saveVoter'}" method="post" th:object="${voter}">
+		<input type="hidden" name="id" th:value="${voter.id}" />
+		<div>
+		    <label>Name:</label>
+		    <input type="text" name="name" th:value="${voter.name}" required />
+		</div>
+		<div>
+		    <label>Contact:</label>
+		    <input type="text" name="contact" th:value="${voter.contact}" required />
+		</div>
+	    <div>
+		    <label>Age:</label>
+		    <input type="number" name="age" th:value="${voter.age}" required />
+		</div>
+		<div>
+		     <label>Username:</label>
+		     <input type="text" name="username" th:value="${voter.username}" required />
+		</div>
+	    <div>
+		     <label>Password:</label>
+		     <input type="password" name="password" required />
+		</div>
+			
+	     <button type="submit">Save</button>
+	 </form>
+	 <br><br>
+	 <a th:href="@{'/elections/voter/list'}">View Voters</a>
+</body>
+</html>
